@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAFEWEBSITE DEMO — Parts & Apparel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE8DC;
+    --cream-deeper: #E0D9CC;
+    --black: #111111;
+    --gray-dark: #2A2A2A;
+    --gray-mid: #555555;
+    --gray-light: #999999;
+    --gray-border: #CCCCCC;
+    --accent: #C8401A;
+    --white: #FEFEFE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .announce {
+    background: var(--black);
+    color: var(--cream);
+    text-align: center;
+    padding: 9px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .announce span { color: var(--accent); }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--cream);
+    border-bottom: 2px solid var(--black);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    height: 72px;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: var(--black);
+    text-decoration: none;
+    line-height: 1;
+  }
+  .logo em {
+    color: var(--accent);
+    font-style: normal;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cart {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--black);
+    color: var(--cream);
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .nav-cart:hover { background: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--black);
+    color: var(--cream);
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.018) 40px,
+        rgba(255,255,255,0.018) 80px
+      );
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 32px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--cream-deep);
+    opacity: 0.3;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--gray-light);
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    gap: 12px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #a8331A; }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid rgba(245,240,232,0.35);
+    padding: 14px 32px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--cream); }
+  .hero-stat-row {
+    display: flex;
+    gap: 48px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(245,240,232,0.12);
+  }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--cream);
+    letter-spacing: 2px;
+  }
+  .hero-stat span {
+    font-size: 12px;
+    color: var(--gray-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ─── CATEGORY STRIP ─── */
+  .cat-strip {
+    background: var(--cream-dark);
+    border-bottom: 1px solid var(--gray-border);
+  }
+  .cat-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .cat-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 18px 28px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .cat-btn:hover, .cat-btn.active {
+    color: var(--black);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ─── SHOP SECTION ─── */
+  .shop-section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 64px 32px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--gray-border);
+  }
+  .section-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    letter-spacing: 3px;
+    color: var(--black);
+    line-height: 1;
+  }
+  .section-header span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+
+  /* ─── PRODUCT GRID ─── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px;
+    background: var(--gray-border);
+  }
+  .product-card {
+    background: var(--cream);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .product-card:hover { transform: translateY(-3px); z-index: 2; box-shadow: 0 12px 32px rgba(0,0,0,0.14); }
+  .product-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: var(--cream-deeper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    overflow: hidden;
+    position: relative;
+  }
+  .product-img svg {
+    width: 80px;
+    height: 80px;
+    opacity: 0.18;
+  }
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+  }
+  .product-badge.new { background: var(--black); }
+  .product-info {
+    padding: 20px 20px 24px;
+    border-top: 1px solid var(--gray-border);
+  }
+  .product-cat {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    margin-bottom: 6px;
+  }
+  .product-name {
+    font-family: 'Barlow', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--black);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .product-sub {
+    font-size: 12px;
+    color: var(--gray-mid);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--black);
+  }
+  .product-price .old {
+    font-size: 16px;
+    color: var(--gray-light);
+    text-decoration: line-through;
+    margin-left: 6px;
+  }
+  .add-btn {
+    background: var(--black);
+    color: var(--cream);
+    border: none;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 22px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .add-btn:hover { background: var(--accent); }
+
+  /* ─── PRODUCT IMAGE MOCKUP FILLS ─── */
+  .fill-1 { background: linear-gradient(135deg, #2a2a2a 0%, #444 100%); }
+  .fill-2 { background: linear-gradient(135deg, #3a3020 0%, #5a4a30 100%); }
+  .fill-3 { background: linear-gradient(135deg, #1a1a2a 0%, #2a2a40 100%); }
+  .fill-4 { background: linear-gradient(135deg, #2a2520 0%, #483c30 100%); }
+  .fill-5 { background: linear-gradient(135deg, #202020 0%, #383838 100%); }
+  .fill-6 { background: linear-gradient(135deg, #301510 0%, #5a2a1a 100%); }
+
+  /* ─── BANNER DIVIDER ─── */
+  .banner-div {
+    background: var(--black);
+    padding: 56px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner-div::before {
+    content: 'SAFEWEBSITE';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 220px;
+    color: rgba(255,255,255,0.025);
+    letter-spacing: 20px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .banner-div h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--cream);
+    letter-spacing: 4px;
+    position: relative;
+  }
+  .banner-div p {
+    color: var(--gray-light);
+    font-size: 14px;
+    margin-top: 10px;
+    position: relative;
+  }
+  .banner-div .btn-primary { margin-top: 24px; position: relative; }
+
+  /* ─── APPAREL SECTION ─── */
+  .apparel-section {
+    background: var(--cream-dark);
+    padding: 64px 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--gray-dark);
+    color: var(--cream);
+    padding: 56px 32px 32px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 3px;
+    color: var(--cream);
+    margin-bottom: 14px;
+  }
+  .footer-logo em { color: var(--accent); font-style: normal; }
+  .footer-desc {
+    font-size: 13px;
+    color: var(--gray-light);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    font-size: 13px;
+    color: var(--gray-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(245,240,232,0.1);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--gray-light);
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 64px; }
+    .hero-stat-row { gap: 24px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ─── CART TOAST ─── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--black);
+    color: var(--cream);
+    padding: 16px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    z-index: 999;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">🔧 Free shipping on orders over $75 — Use code <span>SAFEWEB10</span> for 10% off your first order</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">SAFE<em>WEBSITE</em> DEMO</a>
+    <ul class="nav-links">
+      <li><a href="#parts">Parts</a></li>
+      <li><a href="#apparel">Apparel</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="nav-cart" onclick="showToast('Cart opened!')">
+      🛒 Cart (0)
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">// Performance Parts & Motorsports Apparel</p>
+    <h1>BUILT FOR<br>THE <span>STRIP</span><br>& THE STREET</h1>
+    <p>Performance parts, racing gear, and premium apparel for the gearhead who refuses to settle. Ships fast. Built to last.</p>
+    <div class="hero-cta">
+      <a href="#parts" class="btn-primary">Shop Parts</a>
+      <a href="#apparel" class="btn-outline">Shop Apparel</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <strong>2,400+</strong>
+        <span>Products in stock</span>
+      </div>
+      <div class="hero-stat">
+        <strong>48hr</strong>
+        <span>Fast shipping</span>
+      </div>
+      <div class="hero-stat">
+        <strong>12K+</strong>
+        <span>Happy customers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY STRIP -->
+<div class="cat-strip">
+  <div class="cat-inner">
+    <button class="cat-btn active" onclick="setActive(this)">All Products</button>
+    <button class="cat-btn" onclick="setActive(this)">Engine & Drivetrain</button>
+    <button class="cat-btn" onclick="setActive(this)">Suspension</button>
+    <button class="cat-btn" onclick="setActive(this)">Brakes</button>
+    <button class="cat-btn" onclick="setActive(this)">Exhaust</button>
+    <button class="cat-btn" onclick="setActive(this)">T-Shirts</button>
+    <button class="cat-btn" onclick="setActive(this)">Hats</button>
+    <button class="cat-btn" onclick="setActive(this)">Accessories</button>
+  </div>
+</div>
+
+<!-- AUTO PARTS SECTION -->
+<section class="shop-section" id="parts">
+  <div class="section-header">
+    <h2>Performance Parts</h2>
+    <span>8 Products</span>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- 1 -->
+    <div class="product-card">
+      <div class="product-img fill-1">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="28" width="64" height="24" rx="4" stroke="white" stroke-width="3"/>
+          <circle cx="24" cy="40" r="7" stroke="white" stroke-width="3"/>
+          <circle cx="56" cy="40" r="7" stroke="white" stroke-width="3"/>
+          <line x1="8" y1="40" x2="17" y2="40" stroke="white" stroke-width="3"/>
+          <line x1="63" y1="40" x2="72" y2="40" stroke="white" stroke-width="3"/>
+          <line x1="31" y1="40" x2="49" y2="40" stroke="white" stroke-width="3"/>
+        </svg>
+        <div class="product-badge">HOT</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Engine</div>
+        <div class="product-name">Cold Air Intake Kit</div>
+        <div class="product-sub">High-flow filter, mandrel-bent aluminum tube. Universal fitment.</div>
+        <div class="product-footer">
+          <div class="product-price">$189 <span class="old">$229</span></div>
+          <button class="add-btn" onclick="addCart('Cold Air Intake Kit')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="product-card">
+      <div class="product-img fill-2">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 60 L20 20 Q20 12 28 12 L52 12 Q60 12 60 20 L60 60" stroke="white" stroke-width="3" fill="none"/>
+          <line x1="20" y1="36" x2="60" y2="36" stroke="white" stroke-width="2.5"/>
+          <circle cx="40" cy="24" r="5" stroke="white" stroke-width="2.5"/>
+          <circle cx="40" cy="50" r="5" stroke="white" stroke-width="2.5"/>
+        </svg>
+        <div class="product-badge new">NEW</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Exhaust</div>
+        <div class="product-name">Catback Exhaust System</div>
+        <div class="product-sub">304 stainless steel, aggressive tone, bolt-on install.</div>
+        <div class="product-footer">
+          <div class="product-price">$549</div>
+          <button class="add-btn" onclick="addCart('Catback Exhaust System')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="product-card">
+      <div class="product-img fill-3">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="26" stroke="white" stroke-width="3"/>
+          <circle cx="40" cy="40" r="12" stroke="white" stroke-width="2.5"/>
+          <line x1="40" y1="14" x2="40" y2="28" stroke="white" stroke-width="2.5"/>
+          <line x1="40" y1="52" x2="40" y2="66" stroke="white" stroke-width="2.5"/>
+          <line x1="14" y1="40" x2="28" y2="40" stroke="white" stroke-width="2.5"/>
+          <line x1="52" y1="40" x2="66" y2="40" stroke="white" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Brakes</div>
+        <div class="product-name">Big Brake Upgrade Kit</div>
+        <div class="product-sub">4-piston calipers, slotted rotors. Front axle set.</div>
+        <div class="product-footer">
+          <div class="product-price">$879</div>
+          <button class="add-btn" onclick="addCart('Big Brake Kit')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="product-card">
+      <div class="product-img fill-4">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="18" width="44" height="44" rx="6" stroke="white" stroke-width="3"/>
+          <line x1="18" y1="32" x2="62" y2="32" stroke="white" stroke-width="2"/>
+          <line x1="18" y1="48" x2="62" y2="48" stroke="white" stroke-width="2"/>
+          <line x1="32" y1="18" x2="32" y2="62" stroke="white" stroke-width="2"/>
+          <line x1="48" y1="18" x2="48" y2="62" stroke="white" stroke-width="2"/>
+        </svg>
+        <div class="product-badge">SALE</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Suspension</div>
+        <div class="product-name">Coilover Suspension Kit</div>
+        <div class="product-sub">32-way adjustable damping, lowering 1–3 in.</div>
+        <div class="product-footer">
+          <div class="product-price">$699 <span class="old">$849</span></div>
+          <button class="add-btn" onclick="addCart('Coilover Kit')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="product-card">
+      <div class="product-img fill-5">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 64 L30 16 L50 16 L64 64 Z" stroke="white" stroke-width="3" fill="none"/>
+          <line x1="22" y1="44" x2="58" y2="44" stroke="white" stroke-width="2.5"/>
+          <line x1="26" y1="30" x2="54" y2="30" stroke="white" stroke-width="2.5"/>
+          <circle cx="40" cy="22" r="4" stroke="white" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Engine</div>
+        <div class="product-name">Performance Chip Tune</div>
+        <div class="product-sub">Plug-and-play ECU module. Up to +35 HP gains.</div>
+        <div class="product-footer">
+          <div class="product-price">$299</div>
+          <button class="add-btn" onclick="addCart('Performance Chip Tune')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="product-card">
+      <div class="product-img fill-6">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="22" stroke="white" stroke-width="3"/>
+          <circle cx="40" cy="40" r="8" fill="white" opacity="0.4"/>
+          <path d="M40 18 L43 30 L40 32 L37 30 Z" fill="white" opacity="0.7"/>
+          <path d="M40 62 L43 50 L40 48 L37 50 Z" fill="white" opacity="0.7"/>
+          <path d="M18 40 L30 37 L32 40 L30 43 Z" fill="white" opacity="0.7"/>
+          <path d="M62 40 L50 37 L48 40 L50 43 Z" fill="white" opacity="0.7"/>
+        </svg>
+        <div class="product-badge new">NEW</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Drivetrain</div>
+        <div class="product-name">Short Throw Shifter Kit</div>
+        <div class="product-sub">50% shorter throw, solid bushing kit included.</div>
+        <div class="product-footer">
+          <div class="product-price">$149</div>
+          <button class="add-btn" onclick="addCart('Short Throw Shifter')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="product-card">
+      <div class="product-img fill-1">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 56 L24 32 Q24 24 32 24 L48 24 Q56 24 56 32 L56 56" stroke="white" stroke-width="3" fill="none"/>
+          <line x1="16" y1="56" x2="64" y2="56" stroke="white" stroke-width="3"/>
+          <line x1="32" y1="24" x2="32" y2="40" stroke="white" stroke-width="2"/>
+          <line x1="40" y1="24" x2="40" y2="40" stroke="white" stroke-width="2"/>
+          <line x1="48" y1="24" x2="48" y2="40" stroke="white" stroke-width="2"/>
+        </svg>
+        <div class="product-badge">HOT</div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Fuel System</div>
+        <div class="product-name">High-Flow Fuel Injectors</div>
+        <div class="product-sub">600cc/min, set of 4. Ethanol compatible.</div>
+        <div class="product-footer">
+          <div class="product-price">$249 <span class="old">$299</span></div>
+          <button class="add-btn" onclick="addCart('Fuel Injectors')">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="product-card">
+      <div class="product-img fill-3">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="30" width="52" height="28" rx="5" stroke="white" stroke-width="3"/>
+          <path d="M22 30 L28 18 L52 18 L58 30" stroke="white" stroke-width="3" fill="none"/>
+          <circle cx="27" cy="44" r="5" stroke="white" stroke-width="2.5"/>
+          <circle cx="53" cy="44" r="5" stroke="white" stroke-width="2.5"/>
+          <line x1="32" y1="44" x2="48" y2="44" stroke="white" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Intercooler</div>
+        <div class="product-name">Front Mount Intercooler</div>
+        <div class="product-sub">Bar & plate core, universal. Reduces IAT by 60°F.</div>
+        <div class="product-footer">
+          <div class="product-price">$419</div>
+          <button class="add-btn" onclick="addCart('Front Mount Intercooler')">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BANNER DIVIDER -->
+<div class="banner-div">
+  <h3>Rep the Brand. Own the Build.</h3>
+  <p>Premium apparel for the garage, the track, and the street.</p>
+  <a href="#apparel" class="btn-primary">Shop Apparel</a>
+</div>
+
+<!-- APPAREL SECTION -->
+<section class="apparel-section" id="apparel">
+  <div class="shop-section" style="padding-top: 0; padding-bottom: 0;">
+    <div class="section-header">
+      <h2>Apparel & Gear</h2>
+      <span>7 Products</span>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- T1 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 20 L26 14 Q32 10 38 14 L42 14 Q48 10 54 14 L64 20 L58 34 L54 30 L54 66 L26 66 L26 30 L22 34 Z" stroke="white" stroke-width="2.5" fill="none"/>
+          </svg>
+          <div class="product-badge new">NEW</div>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">T-Shirt</div>
+          <div class="product-name">SafeWebsite Racing Tee — Black</div>
+          <div class="product-sub">100% heavyweight cotton. Sizes S–3XL.</div>
+          <div class="product-footer">
+            <div class="product-price">$32</div>
+            <button class="add-btn" onclick="addCart('SafeWebsite Racing Tee')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- T2 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #3a3020 0%, #6a5a3a 100%);">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 20 L26 14 Q32 10 38 14 L42 14 Q48 10 54 14 L64 20 L58 34 L54 30 L54 66 L26 66 L26 30 L22 34 Z" stroke="white" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">T-Shirt</div>
+          <div class="product-name">SafeWebsite Vintage Wash Tee</div>
+          <div class="product-sub">Faded brown/sand. Garment-washed soft feel.</div>
+          <div class="product-footer">
+            <div class="product-price">$36</div>
+            <button class="add-btn" onclick="addCart('Vintage Wash Tee')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- T3 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #222 0%, #444 100%);">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 28 Q20 18 30 18 L50 18 Q60 18 60 28 L60 62 Q60 66 56 66 L24 66 Q20 66 20 62 Z" stroke="white" stroke-width="2.5" fill="none"/>
+            <line x1="20" y1="34" x2="60" y2="34" stroke="white" stroke-width="1.5"/>
+            <rect x="32" y="18" width="16" height="8" rx="3" stroke="white" stroke-width="2"/>
+          </svg>
+          <div class="product-badge">HOT</div>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Hoodie</div>
+          <div class="product-name">SafeWebsite Zip-Up Hoodie</div>
+          <div class="product-sub">Premium fleece, front zip, kangaroo pocket. Black.</div>
+          <div class="product-footer">
+            <div class="product-price">$68</div>
+            <button class="add-btn" onclick="addCart('Zip-Up Hoodie')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- T4 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #181818 0%, #303030 100%);">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="40" cy="36" rx="22" ry="12" stroke="white" stroke-width="2.5"/>
+            <path d="M18 36 Q18 60 40 62 Q62 60 62 36" stroke="white" stroke-width="2.5" fill="none"/>
+            <line x1="28" y1="28" x2="28" y2="60" stroke="white" stroke-width="1.5" opacity="0.5"/>
+            <line x1="52" y1="28" x2="52" y2="60" stroke="white" stroke-width="1.5" opacity="0.5"/>
+          </svg>
+          <div class="product-badge new">NEW</div>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Hat</div>
+          <div class="product-name">SafeWebsite Snapback Cap</div>
+          <div class="product-sub">Structured 6-panel, flat brim, embroidered logo.</div>
+          <div class="product-footer">
+            <div class="product-price">$28</div>
+            <button class="add-btn" onclick="addCart('Snapback Cap')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- T5 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #2a2820 0%, #4a4232 100%);">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="24" width="40" height="32" rx="3" stroke="white" stroke-width="2.5"/>
+            <line x1="20" y1="36" x2="60" y2="36" stroke="white" stroke-width="1.5"/>
+            <circle cx="40" cy="46" r="5" stroke="white" stroke-width="2"/>
+            <rect x="28" y="14" width="24" height="10" rx="2" stroke="white" stroke-width="2"/>
+          </svg>
+          <div class="product-badge">SALE</div>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Accessories</div>
+          <div class="product-name">SafeWebsite Gear Bag — Large</div>
+          <div class="product-sub">Waxed canvas, leather handles, interior pockets.</div>
+          <div class="product-footer">
+            <div class="product-price">$79 <span class="old">$95</span></div>
+            <button class="add-btn" onclick="addCart('Gear Bag')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- T6 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #1e1e1e 0%, #3a3a3a 100%);">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 20 L26 14 Q32 10 38 14 L42 14 Q48 10 54 14 L64 20 L58 34 L54 30 L54 66 L26 66 L26 30 L22 34 Z" stroke="white" stroke-width="2.5" fill="none"/>
+            <text x="35" y="52" font-size="12" fill="white" font-family="monospace" opacity="0.6">LS</text>
+          </svg>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">T-Shirt</div>
+          <div class="product-name">SafeWebsite LS All Day Long-Sleeve Tee</div>
+          <div class="product-sub">Charcoal gray, screen-printed. Relaxed fit.</div>
+          <div class="product-footer">
+            <div class="product-price">$38</div>
+            <button class="add-btn" onclick="addCart('Long-Sleeve Tee')">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- T7 -->
+      <div class="product-card">
+        <div class="product-img" style="background: linear-gradient(135deg, #111 0%, #2a2a2a 100%);">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="40" r="20" stroke="white" stroke-width="2.5"/>
+            <circle cx="40" cy="40" r="10" stroke="white" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="40" y1="20" x2="40" y2="60" stroke="white" stroke-width="1.5" opacity="0.4"/>
+            <line x1="20" y1="40" x2="60" y2="40" stroke="white" stroke-width="1.5" opacity="0.4"/>
+          </svg>
+          <div class="product-badge">HOT</div>
+        </div>
+        <div class="product-info">
+          <div class="product-cat">Sticker Pack</div>
+          <div class="product-name">SafeWebsite Sticker Pack — 12pk</div>
+          <div class="product-sub">Vinyl die-cut, weather-proof. For cars, helmets, tools.</div>
+          <div class="product-footer">
+            <div class="product-price">$14</div>
+            <button class="add-btn" onclick="addCart('Sticker Pack')">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SAFE<em>WEBSITE</em> DEMO</div>
+      <p class="footer-desc">Performance parts and motorsports apparel for the gearhead who refuses to settle. Built tough, shipped fast, guaranteed to perform.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Engine & Drivetrain</a></li>
+        <li><a href="#">Suspension</a></li>
+        <li><a href="#">Brakes</a></li>
+        <li><a href="#">T-Shirts</a></li>
+        <li><a href="#">Hats</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns & Exchanges</a></li>
+        <li><a href="#">Track Your Order</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 SafeWebsite Demo. All rights reserved.</span>
+    <span>Made for gearheads, by gearheads 🔧</span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toast-msg">Added to cart!</span>
+</div>
+
+<script>
+  function addCart(name) {
+    showToast('Added: ' + name);
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+  function setActive(el) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
